@@ -1,0 +1,16 @@
+{
+  "name": "Kurt Lynand M. Mier — KM.dev Portfolio",
+  "short_name": "KM.dev",
+  "description": "Full-Stack Web, Mobile & Embedded IoT Developer portfolio of Kurt Lynand M. Mier.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#070b12",
+  "theme_color": "#070b12",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}
