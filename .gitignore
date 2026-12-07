@@ -22,6 +22,9 @@ Thumbs.db
 # build info
 *.tsbuildinfo
 
+# vercel
+.vercel
+
 # local raw scratch assets (published copies live in public/)
 /Gemini_Generated_Image_*.jpeg
 /caricature.jpeg

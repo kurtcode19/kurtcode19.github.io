@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://kurtcode19.github.io/sitemap.xml
+Sitemap: https://kurtmier.vercel.app/sitemap.xml
