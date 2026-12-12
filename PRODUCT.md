@@ -1,69 +1,47 @@
-# Product
-
-<!-- impeccable:product-schema 1 -->
+# Product — Kurt Lynand M. Mier (KM.dev)
 
 ## Platform
 
-web
+Web (React 18 + Vite + TypeScript + Three.js + Tailwind CSS)
 
 ## Users
 
-- **Primary (inferred from bio and OJT goals):** OJT / internship supervisors, technical leads, and hiring managers evaluating Ryan's full-stack web engineering ability, real-world shipping record, and readiness to join a team.
-- **Secondary:** Local businesses, municipal offices (LGUs), and campus organizations in Camiguin and Region 10 reviewing Ryan's shipped systems and competition record.
+- **Primary:** OJT / internship supervisors, engineering leads, product designers, and hiring managers evaluating Kurt's UI/UX sensibility, full-stack web & mobile execution, and embedded IoT engineering depth.
+- **Secondary:** Local businesses (MSMEs), municipal offices (LGUs), and startup collaborators in Camiguin and Region 10 reviewing shipped systems and regional recognition.
 
 ## Product Purpose
 
-Showcase Ryan Marc L. Salon's shipped software systems, defended IoT + web capstone, technical stack, and regional competition wins so visitors can quickly evaluate his engineering craft, inspect his work without friction, and reach out for OJT / internship opportunities or project collaborations.
+Present Kurt Lynand M. Mier's real shipped systems, defended IoT + web health kiosk capstone, leadership at Internix IT Solutions, verified credentials, and regional competition record in an editorial, case-study-first UI/UX portfolio that makes evaluating his craft and reaching out effortless.
 
 ## Positioning
 
-A 4th-year BSIT student from Mahinog, Camiguin who doesn't just build toy tutorials — he ships real civic, healthcare, LGU, campus, and island-business web systems (including a defended IoT + web health kiosk capstone) and competes regionally across startup pitching and cybersecurity CTFs.
+A 4th-year BSIT student at Camiguin Polytechnic State College and Programmer & Project Lead at Internix IT Solutions (Camiguin's first DICT-incubated startup) who designs and ships practical full-stack web applications, offline-first mobile tools, and hardware-connected IoT systems.
 
-## Operating Context
+## Verified Evidence on Hand
 
-Visitors scan the portfolio on laptops and mobile phones during workdays or evening review sessions. Comfort during sustained reading of project summaries, stack details, and competition stories is essential.
+- **Portrait & Resume:** `public/assets/pfpenhanced.jpeg`, `public/Kurt_Mier_Resume.pdf`
+- **6 Real Projects (`src/data/projects.ts`):**
+  1. **Smart Barangay Health Monitoring Kiosk** — Defended 5-sensor Raspberry Pi + OpenCV OCR + SQLite capstone with interactive Three.js 3D viewer and 40-pin GPIO schematic modal.
+  2. **Jay's Fitness — Gym Management System** — Offline-first Flutter + SQLite Android front-desk, POS, and analytics app.
+  3. **FinEz** — Live React 19 + TypeScript + Express + Turso (libSQL) student wallet, allowance pacing, and shared funds web app deployed on Vercel.
+  4. **Dininggasan Riverside Inn** — Live hospitality & booking platform (React, Firebase, Gemini Vision + Tesseract.js OCR, Capacitor PWA/Android).
+  5. **Catarman eSuroy — Smart Tourism OS** — Multi-role Tourist, Business, and LGU civic tourism platform (React, Firestore, Leaflet, Gemini AI).
+  6. **Jer's Burger — Self-Order Kiosk, POS & KDS** — Full-stack CodeIgniter 4 + MySQL quick-service restaurant ordering and kitchen workflow suite.
+- **Verified Credentials (`src/data/profile.ts`):**
+  - Career Service Professional Eligibility (March 2026, Civil Service Commission Region 10)
+  - Responsive Web Design Developer Certification v9 (~300 hours, freeCodeCamp.org)
+- **7 Verified Competitions, Exhibitions & Awards (`src/components/AchievementsPage.tsx`):**
+  - Outstanding Youth Innovators Award (DICT Camiguin, June 25, 2026)
+  - Annual Reverse Pitching — Champion (1st / 9 Teams, eGABAY)
+  - 2026 RSTW — 3-Day Startup Exhibitor (DOST Northern Mindanao & DICT Camiguin)
+  - Philippine Startup Challenge XI (Region 10) — Top 20 Finalist
+  - Hack4Gov 5 — Cybersecurity CTF (9th / 48 Individual, 6th / 12 Teams, Team Leader)
+  - MASTS 2025 — Poster Making (CPSC Representative)
+  - Tech-Tuesdays — MSME Digitalization Pitch (DICT Region 10 & DTI)
 
-## Capabilities and Constraints
+## Product & Accessibility Principles
 
-- React 18 + Vite + TypeScript + Tailwind CSS + GSAP + Lenis single-page application with hash-based routing (`#` home + `#/achievements` dedicated Competitions & Achievements page).
-- Must support both an **eye-friendly, low-glare default theme** and a clean theme toggle (light & dark both soft and restful, never harsh `#000000` / `#ffffff` glare).
-- External live demo and GitHub repository URLs for individual projects are intentionally left optional (`liveUrl?`, `repoUrl?`) for Ryan to add later; projects must still be meaningfully inspectable via clean screenshot previews and descriptions.
-- Preserve all factual claims strictly — never invent awards, clients, testimonials, or links.
-
-## Brand Commitments
-
-- **Name:** Ryan Marc L. Salon (`<R/>` personal mark)
-- **Location:** Poblacion, Mahinog, Camiguin, Philippines
-- **Voice:** Grounded, warm, direct, builder-first ("learn by doing") — no agency buzzwords or inflated claims.
-- **Explicit anti-reference:** Dislikes the cold, high-contrast dark floating-pill / giant hollow marquee / 3D stacked-carousel look of `richardmiculob-portfolio.vercel.app`. Explicitly requests an **eye-friendly** theme designed with calm visual comfort.
-
-## Evidence on Hand
-
-- **Portrait & mark:** `public/assets/pfp.jpg`, `public/favicon.jpg`
-- **6 Shipped Projects:**
-  1. Barangay Health Monitor (`public/assets/barangay-health-monitor.jpg`) — Defended IoT + web capstone for CPSC & Rural Health Unit of Mahinog.
-  2. ClinicSync — Outpatient Clinic (`public/assets/clinicsync.jpg`) — CPSC outpatient clinic queue, consultations & EMR system.
-  3. Payroll Management System (`public/assets/payroll-management.jpg`) — LGU-Mahinog CodeIgniter/PHP/MySQL payroll platform.
-  4. Camiguin Tourism (`public/assets/camiguin-tourism.webp`) — Next.js + Leaflet interactive island map guide.
-  5. Pacudan Bakeshop (`public/assets/pacudan-bakeshop.webp`) — Local e-commerce storefront.
-  6. Voting System (`public/assets/voting-system.webp`) — PHP + MySQL ballot casting & tallying system.
-- **6 Verified Competitions, Exhibitions & Awards:**
-  1. Outstanding Youth Innovators Award — Presented to Internix by DICT Camiguin Provincial Officer Engr. James Kevin M. Sagocsoc (June 25, 2026 at CPSC; `public/assets/awards/outstanding-youth-innovators.jpg`).
-  2. Annual Reverse Pitching — Champion (1st / 9 Teams, CTRL+Ventures, eGABAY pitch; 6 photos in `public/assets/reverse-pitching/`).
-  3. 2026 RSTW — 3-Day Startup Exhibitor as Internix IT Solutions (Camiguin's first DICT-incubated startup for LGU & MSME systems, partnered with DICT Camiguin in a shared booth, DOST Plaque of Appreciation; 4 photos in `public/assets/rstw/`).
-  4. Philippine Startup Challenge XI (R10) — Top 20 Finalist (4 photos in `public/assets/psc-xi/`).
-  5. Hack4Gov 5 — 6th Place / 12 Teams, 500 Points (Team Phish & Chips, DICT; 5 photos in `public/assets/hack4gov/`).
-  6. Tech-Tuesdays — MSME Digitalization Pitch, Certificate of Appreciation (DICT Region 10 & DTI; 2 photos in `public/assets/tech-tuesday/`).
-- **Absences not to fabricate:** Individual project live URLs/GitHub repo URLs (user will add later), LinkedIn profile, downloadable resume PDF.
-
-## Product Principles
-
-1. **Calm, eye-friendly reading first:** Low-glare tinted surfaces, generous whitespace, and clear typographic hierarchy beat theatrical dark-mode effects.
-2. **Real shipped proof leads:** Surface Ryan's 6 real Camiguin/CPSC/LGU systems and regional wins immediately instead of hiding them behind gimmicks.
-3. **Honest & grounded:** Let real screenshots, competition photos, and plain language speak — zero agency clichés.
-4. **Effortless exploration:** Instant first paint, clear navigation between Home and Achievements, accessible keyboard/mobile interactions, and crisp image previews.
-
-## Accessibility & Inclusion
-
-- WCAG 2.1 AA contrast (≥4.5:1 body text, ≥3:1 large text/controls) across both light and dark modes.
-- Full keyboard navigation, visible `:focus-visible` indicators, semantic landmarks, `44×44px` minimum mobile touch targets, and `prefers-reduced-motion` compliance.
+1. **Work leads immediately:** Selected Work sits directly below a 3-second positioning hero with scannable case-study framing.
+2. **Restraint with one centerpiece:** The interactive 3D Kiosk viewer carries the bold technical moment while everything around it remains calm and editorial.
+3. **Honest & grounded:** Preserve all factual claims strictly — never fabricate metrics, clients, testimonials, or URLs.
+4. **Accessible by default:** WCAG 2.1 AA contrast across light and dark modes, full keyboard navigation & modal focus restoration, `44×44px` mobile touch targets, semantic landmarks, and `prefers-reduced-motion` compliance.

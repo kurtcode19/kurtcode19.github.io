@@ -1,27 +1,27 @@
-# Design System — KM.dev Technical Studio
+# Design System — KM.dev Editorial Swiss Studio
 
-<!-- impeccable:design-schema 1 -->
+## Visual Direction
 
-## Visual World
-
-Minimal, developer-focused portfolio pairing a deep charcoal-navy ground (`#0b0f17`) with elevated dark slate surfaces (`#111827`) and crisp cyan-to-cobalt technical accents (`#38bdf8` / `#0ea5e9 → #2563eb`), plus a clean cool-slate daylight mode (`#f5f8fc`).
+Calm, editorial UI/UX designer-developer portfolio pairing an **Architectural Stone** light default (`#F7F7F5`) and crisp paper frames (`#FFFFFF`) with a single disciplined **Studio Cobalt** accent (`#1E4ED8`), alongside a balanced **Studio Graphite** dark mode (`#0F1114`). Restraint, hairline grids, and typographic clarity frame the portfolio's single bold centerpiece: the interactive 3D Smart Barangay Health Monitoring Kiosk.
 
 ## Color Tokens (`src/index.css`)
 
-| Role | Deep Charcoal-Navy (Default) | Cool Slate Light | Usage |
-|------|------------------------------|------------------|-------|
-| `--ground` | `#0b0f17` | `#f5f8fc` | Primary page canvas |
-| `--surface` | `#111827` | `#ffffff` | Project cards, qualification & competition cards, modals |
-| `--surface-subtle` | `#0e1420` | `#edf2f8` | Alternate section wash, media frames, tags |
-| `--ink` | `#f1f5f9` | `#0f172a` | Primary headings & emphasized copy |
-| `--ink-secondary` | `#cbd5e1` | `#334155` | Body copy & descriptions |
-| `--ink-muted` | `#94a3b8` | `#52637a` | Metadata, dates, secondary labels |
-| `--accent` | `#38bdf8` | `#0284c7` | Active indicators, highlights, metrics, links |
-| `--accent-grad` | `135deg #0ea5e9 → #2563eb` | `135deg #0284c7 → #1d4ed8` | Primary CTAs, active filter tabs, `KM.dev` brand mark |
+| Token | Architectural Stone (Light Default) | Studio Graphite (Dark) | Role |
+|---|---|---|---|
+| `--bg-canvas` | `#F7F7F5` | `#0F1114` | Primary page canvas |
+| `--bg-surface` | `#FFFFFF` | `#16191E` | Project cards, flagship showcase, modals |
+| `--bg-subtle` | `#EFEFED` | `#1D2128` | Media frames, tags, callout wells |
+| `--ink-primary` | `#121316` | `#F2F4F7` | Primary headings & emphasized copy |
+| `--ink-secondary` | `#4A505A` | `#B4BCC8` | Body prose & descriptions |
+| `--ink-muted` | `#59606D` | `#8C95A4` | Dates, categories, secondary metadata |
+| `--line` | `rgba(18, 19, 22, 0.10)` | `rgba(242, 244, 247, 0.10)` | Hairline borders & ledger rules |
+| `--line-strong` | `rgba(18, 19, 22, 0.18)` | `rgba(242, 244, 247, 0.18)` | Control & card outlines |
+| `--accent` | `#1E4ED8` | `#6B96FF` | Primary actions, active underline, focus rings |
+| `--live` | `#15803D` | `#34D399` | Live availability & deployed status dots |
 
-## Typography & Motion
+## Typography, Radii & Motion
 
-- **Display:** `Bricolage Grotesque` (600, 700), tight tracking (`-0.028em` to `-0.034em`).
-- **Body:** `Figtree` (400–700), `16px` base, `1.66`–`1.74` line height, left-aligned for clean scannability.
-- **Mono:** `JetBrains Mono` for `KM.dev` monogram, dates, tabular metrics (`tabular-nums`), and technical tags.
-- **Motion:** Staggered GSAP `expo.out` entrance on Hero and one-time scroll reveals (`useScrollReveal.ts`), subtle hover transitions, and full `prefers-reduced-motion` support.
+- **Display & Body:** `Instrument Sans` (`400, 500, 600, 700`), `16px` base, `1.65` line height, tight display tracking (`-0.024em` to `-0.032em`), sentence case across all UI labels.
+- **Technical Mono:** `IBM Plex Mono` (`400, 500`) reserved strictly for tabular dates, counts, and Raspberry Pi GPIO hardware pin specs.
+- **Border Radius Scale:** `--radius-sm: 6px`, `--radius-md: 10px`, `--radius-lg: 14px`.
+- **Motion:** Native smooth scrolling, one calm mount settle on the Hero, purposeful user-triggered transitions only, and full `prefers-reduced-motion` support.

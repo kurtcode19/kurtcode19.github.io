@@ -56,7 +56,7 @@ export default function KioskSchematicModal({
               Smart Barangay Health Kiosk — {mode === 'schematic' ? 'GPIO Schematic & Sensors' : 'Interactive 3D Model'}
             </h3>
             <span className="mono-meta">
-              Raspberry Pi 4/5 40-pin GPIO · 5 Integrated Health Sensors
+              Raspberry Pi 4/5 40-pin GPIO — 5 Integrated Health Sensors
             </span>
           </div>
 
@@ -132,7 +132,7 @@ export default function KioskSchematicModal({
               <div className="kiosk-sensor-detail-head">
                 <div>
                   <span className="kiosk-sensor-pop-kicker">
-                    Sensor #{activeSensor.num} · {activeSensor.hardware}
+                    Sensor #{activeSensor.num} — {activeSensor.hardware}
                   </span>
                   <h4 className="display h-md" style={{ fontSize: '18px', marginTop: '2px' }}>
                     {activeSensor.name}
