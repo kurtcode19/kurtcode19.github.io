@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { profile } from '../data/profile'
+import { useScrollReveal } from '../hooks/useScrollReveal'
 
 function ArrowUpRightIcon() {
   return (
@@ -68,6 +69,7 @@ function FacebookChannelIcon() {
 }
 
 export default function Contact() {
+  const sectionRef = useScrollReveal('[data-rv]', { y: 20, stagger: 0.08 })
   const [copied, setCopied] = useState(false)
 
   const handleCopy = async () => {
@@ -76,37 +78,42 @@ export default function Contact() {
       setCopied(true)
       window.setTimeout(() => setCopied(false), 2400)
     } catch {
-      window.location.href = `mailto:${profile.email}`
+      /* clipboard permission unavailable */
     }
   }
 
   return (
-    <section id="contact" className="sec">
+    <section ref={sectionRef} id="contact" className="sec">
       <div className="container">
-        <div className="contact-grid">
+        <div className="contact-panel" data-rv>
           <div>
-            <h2 className="display h-sec">Let&apos;s work together</h2>
+            <h2 className="display h-sec">Let&apos;s Build Something</h2>
             <p className="contact-lead">
-              I&apos;m currently open for OJT and internship placements, as well as web, mobile, and IoT project collaborations. Reach out directly if you&apos;d like to discuss a role or review a system in detail.
+              I&apos;m currently pursuing my BSIT degree and looking for opportunities to grow as a developer through professional experience and collaboration. Whether it&apos;s web development, application development, database systems, or IoT technology, I&apos;m always interested in learning, building, and contributing to meaningful projects. Feel free to reach out for opportunities, collaborations, or technical discussions.
             </p>
 
             <div className="contact-actions">
               <a href={`mailto:${profile.email}`} className="btn-primary">
-                Send an email
+                Send an Email
               </a>
-
               <button type="button" className="btn-secondary" onClick={handleCopy}>
                 {copied ? <CheckIcon /> : <CopyIcon />}
-                <span>{copied ? 'Email copied' : 'Copy email'}</span>
+                <span>{copied ? 'Email Copied' : 'Copy Email'}</span>
               </button>
-
-              {profile.resumeUrl && (
+              {profile.resumeUrl ? (
                 <a href={profile.resumeUrl} download className="btn-secondary">
                   <DownloadIcon />
-                  <span>Download CV</span>
+                  <span>Download Resume / CV</span>
+                </a>
+              ) : (
+                <a
+                  href={`mailto:${profile.email}?subject=Resume%20%2F%20CV%20Request%20-%20Kurt%20Lynand%20M.%20Mier`}
+                  className="btn-secondary"
+                >
+                  <DownloadIcon />
+                  <span>Request Resume / CV</span>
                 </a>
               )}
-
               <span className="sr-only" aria-live="polite">
                 {copied ? 'Email address copied to clipboard.' : ''}
               </span>
@@ -120,7 +127,7 @@ export default function Contact() {
                   <MailChannelIcon />
                 </span>
                 <span>
-                  <span className="channel-label">Email</span>
+                  Email
                   <span className="channel-sub">{profile.email}</span>
                 </span>
               </span>
@@ -138,7 +145,7 @@ export default function Contact() {
                   <GitHubChannelIcon />
                 </span>
                 <span>
-                  <span className="channel-label">GitHub</span>
+                  GitHub
                   <span className="channel-sub">{profile.githubLabel}</span>
                 </span>
               </span>
@@ -156,7 +163,7 @@ export default function Contact() {
                   <LinkedInChannelIcon />
                 </span>
                 <span>
-                  <span className="channel-label">LinkedIn</span>
+                  LinkedIn
                   <span className="channel-sub">{profile.linkedinLabel}</span>
                 </span>
               </span>
@@ -174,7 +181,7 @@ export default function Contact() {
                   <FacebookChannelIcon />
                 </span>
                 <span>
-                  <span className="channel-label">Facebook</span>
+                  Facebook
                   <span className="channel-sub">{profile.facebookLabel}</span>
                 </span>
               </span>

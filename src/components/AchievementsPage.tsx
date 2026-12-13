@@ -26,7 +26,7 @@ const competitions: Competition[] = [
   {
     id: 'outstanding-youth-innovators',
     title: 'Outstanding Youth Innovators Award',
-    organizer: 'DICT Camiguin — Awarded by Engr. James Kevin M. Sagocsoc (Provincial Officer)',
+    organizer: 'DICT Camiguin · Awarded by Engr. James Kevin M. Sagocsoc (Provincial Officer)',
     team: 'Internix IT Solutions',
     placement: 'Pioneering Startup Award',
     score: 'June 25, 2026',
@@ -145,7 +145,7 @@ const competitions: Competition[] = [
   {
     id: 'psc-xi',
     title: 'Philippine Startup Challenge XI (Region 10)',
-    organizer: 'DICT, ICT Industry Development Bureau (IIDB) & Startup PH',
+    organizer: 'DICT · ICT Industry Development Bureau (IIDB) · Startup PH',
     team: 'Regional Pitching Competition — Region 10',
     placement: 'Top 20 Finalist',
     score: 'Region 10',
@@ -189,9 +189,9 @@ const competitions: Competition[] = [
     id: 'hack4gov',
     title: 'Hack4Gov 5 — Cybersecurity Capture the Flag (CTF)',
     organizer: 'Department of Information and Communications Technology (DICT)',
-    team: 'Team Phish & Chips (Team Leader)',
+    team: 'Team Phish & Chips · Team Leader',
     placement: '9th / 48 Individual (Top 18.75%)',
-    score: '6th / 12 Teams (500 pts)',
+    score: '6th / 12 Teams · 500 pts',
     summary:
       "Competed as Team Leader of Team Phish & Chips in DICT's Hack4Gov 5 cybersecurity Capture the Flag (CTF) competition alongside teammates from Camiguin Polytechnic State College. Achieved 9th place out of 48 individual participants, placing in the top 18.75%, while the team earned 500 points and secured 6th place out of 12 competing teams through practical cybersecurity challenges and teamwork under time pressure.",
     highlights: [
@@ -233,7 +233,7 @@ const competitions: Competition[] = [
     title: 'MASTS 2025 — Poster Making',
     organizer: 'Mindanao Association of State Tertiary Schools Incorporated (MASTS)',
     team: 'Camiguin Polytechnic State College Representative',
-    placement: 'Participant (MASTS 2025)',
+    placement: 'Participant · MASTS 2025',
     score: 'Poster Making',
     summary:
       'Represented Camiguin Polytechnic State College in the Poster Making competition at the 2025 Mindanao Association of State Tertiary Schools (MASTS) Friendship Games and Cultural Festival, showcasing visual storytelling and creative design alongside state university and college delegates across Mindanao.',
@@ -288,23 +288,15 @@ interface AchievementsPageProps {
 
 function ArrowLeftIcon() {
   return (
-    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M19 12H5M11 6l-6 6 6 6" />
-    </svg>
-  )
-}
-
-function ArrowUpRightIcon() {
-  return (
-    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M7 17 17 7M8 7h9v9" />
     </svg>
   )
 }
 
 function ChevronLeftIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="m15 18-6-6 6-6" />
     </svg>
   )
@@ -312,7 +304,7 @@ function ChevronLeftIcon() {
 
 function ChevronRightIcon() {
   return (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="m9 18 6-6-6-6" />
     </svg>
   )
@@ -339,7 +331,7 @@ function GalleryIcon() {
 function CompetitionCategoryIcon({ id }: { id: string }) {
   if (id === 'outstanding-youth-innovators') {
     return (
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6" />
         <path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18" />
         <path d="M4 22h16" />
@@ -350,7 +342,7 @@ function CompetitionCategoryIcon({ id }: { id: string }) {
     )
   }
   return (
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z" />
       <path d="M19 10v2a7 7 0 0 1-14 0v-2" />
       <line x1="12" x2="12" y1="19" y2="22" />
@@ -395,11 +387,12 @@ function CompetitionGallery({
 
       <button
         type="button"
-        className="work-action-btn"
+        className="work-action-btn comp-collage-btn"
         onClick={(e) => onOpenLightbox(photos, 0, e.currentTarget)}
       >
         <GalleryIcon />
-        {photos.length === 1 ? 'View event photo' : `View event photos (${photos.length})`}
+        {photos.length === 1 ? 'View Event Photo' : `View Event Photos (${photos.length})`}
+        <ChevronRightIcon />
       </button>
     </div>
   )
@@ -421,8 +414,7 @@ export default function AchievementsPage({
     const timer = window.setTimeout(() => {
       const el = document.getElementById(`comp-${focusId}`)
       if (el) {
-        const prefersReduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-        el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' })
+        el.scrollIntoView({ behavior: 'smooth', block: 'start' })
         setHighlightedId(focusId)
         window.setTimeout(() => setHighlightedId(null), 2200)
       }
@@ -440,7 +432,7 @@ export default function AchievementsPage({
     const onKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
         setLightbox(null)
-        requestAnimationFrame(() => lastTriggerRef.current?.focus())
+        lastTriggerRef.current?.focus()
       } else if (e.key === 'ArrowLeft') {
         setLightbox((prev) =>
           prev ? { ...prev, index: (prev.index - 1 + prev.photos.length) % prev.photos.length } : null
@@ -466,7 +458,7 @@ export default function AchievementsPage({
 
   const closeLightbox = () => {
     setLightbox(null)
-    requestAnimationFrame(() => lastTriggerRef.current?.focus())
+    lastTriggerRef.current?.focus()
   }
 
   return (
@@ -475,98 +467,135 @@ export default function AchievementsPage({
         <div className="ach-top-bar">
           <button type="button" className="btn-secondary" onClick={onBackHome}>
             <ArrowLeftIcon />
-            Back to portfolio
+            Back to Portfolio
           </button>
         </div>
 
         <header className="ach-hero">
-          <h1 className="display h-sec">Achievements &amp; credentials</h1>
+          <h1 className="display h-sec">Achievements &amp; Qualifications</h1>
           <p className="sec-intro">
-            Verified professional qualifications, certifications, startup exhibitions, and regional competitions with event documentation.
+            Recognition and participation in technology competitions, cybersecurity challenges, innovation programs, startup initiatives, and professional qualification examinations that demonstrate technical skills, leadership, collaboration, and practical problem-solving.
           </p>
         </header>
 
-        <h2 className="ach-section-label">Verified credentials</h2>
-        <div className="credentials-grid" style={{ marginBottom: '44px' }}>
-          <article className="credential-card" aria-label="Professional qualification">
-            <div className="credential-top">
-              <div>
-                <h3 className="display h-md">{civilServiceEligibility.title}</h3>
-                <p className="credential-issuer">{civilServiceEligibility.issuer}</p>
-              </div>
-              <span className="badge-accent">{civilServiceEligibility.examDate}</span>
+        <article className="qual-card" style={{ marginTop: 0, marginBottom: '32px' }} aria-label="Professional Qualification">
+          <div className="qual-head">
+            <div>
+              <span className="qual-label">{civilServiceEligibility.sectionLabel}</span>
+              <h2 className="display h-md">{civilServiceEligibility.title}</h2>
+              <p className="qual-org">{civilServiceEligibility.issuer}</p>
             </div>
-            <p className="credential-summary">{civilServiceEligibility.summary}</p>
+            <div className="comp-badges">
+              <span className="badge-accent">Passed</span>
+              {civilServiceEligibility.examDate && (
+                <span className="badge-neutral">{civilServiceEligibility.examDate}</span>
+              )}
+              {civilServiceEligibility.rating && (
+                <span className="badge-neutral">Rating: {civilServiceEligibility.rating}</span>
+              )}
+            </div>
+          </div>
+
+          <p className="qual-summary">{civilServiceEligibility.summary}</p>
+
+          <div className="qual-highlights">
+            {civilServiceEligibility.highlights.map((item) => (
+              <div key={item.label} className="qual-highlight-box">
+                <b>{item.value}</b>
+                <span>{item.label}</span>
+              </div>
+            ))}
+          </div>
+
+          <div className="tag-row">
+            {civilServiceEligibility.tags.map((tag) => (
+              <span key={tag} className="tag">
+                {tag}
+              </span>
+            ))}
+          </div>
+
+          {civilServiceEligibility.passersListUrl && (
+            <div style={{ marginTop: '18px' }}>
+              <a
+                href={civilServiceEligibility.passersListUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="work-action-btn"
+              >
+                Verify on March 2026 Passers List (Region 10)
+                <ChevronRightIcon />
+              </a>
+            </div>
+          )}
+        </article>
+
+        {certifications.map((cert) => (
+          <article
+            key={cert.id}
+            className="qual-card"
+            style={{ marginTop: 0, marginBottom: '32px' }}
+            aria-label={cert.title}
+          >
+            <div className="qual-head">
+              <div>
+                <span className="qual-label">{cert.sectionLabel}</span>
+                <h2 className="display h-md">{cert.title}</h2>
+                <p className="qual-org">{cert.issuer}</p>
+              </div>
+              <div className="comp-badges">
+                <span className="badge-accent">Verified</span>
+                <span className="badge-neutral">{cert.issuedDate}</span>
+                <span className="badge-neutral">{cert.hours}</span>
+              </div>
+            </div>
+
+            <p className="qual-summary">{cert.summary}</p>
+
+            <div className="qual-highlights">
+              {cert.highlights.map((item) => (
+                <div key={item.label} className="qual-highlight-box">
+                  <b>{item.value}</b>
+                  <span>{item.label}</span>
+                </div>
+              ))}
+            </div>
+
             <div className="tag-row">
-              {civilServiceEligibility.tags.map((tag) => (
+              {cert.tags.map((tag) => (
                 <span key={tag} className="tag">
                   {tag}
                 </span>
               ))}
             </div>
-            {civilServiceEligibility.passersListUrl && (
-              <div className="credential-links">
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: '10px', marginTop: '18px' }}>
+              {cert.verifyUrl && (
                 <a
-                  href={civilServiceEligibility.passersListUrl}
+                  href={cert.verifyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-link"
+                  className="work-action-btn"
                 >
-                  Verify on March 2026 passers list (Region 10)
-                  <ArrowUpRightIcon />
+                  Verify on freeCodeCamp
+                  <ChevronRightIcon />
                 </a>
-              </div>
-            )}
+              )}
+              {cert.pdfUrl && (
+                <a
+                  href={cert.pdfUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="work-action-btn"
+                >
+                  View Certificate (PDF)
+                  <ChevronRightIcon />
+                </a>
+              )}
+            </div>
           </article>
+        ))}
 
-          {certifications.map((cert) => (
-            <article key={cert.id} className="credential-card" aria-label={cert.title}>
-              <div className="credential-top">
-                <div>
-                  <h3 className="display h-md">{cert.title}</h3>
-                  <p className="credential-issuer">
-                    {cert.issuer} — {cert.hours}
-                  </p>
-                </div>
-                <span className="badge-neutral">{cert.issuedDate}</span>
-              </div>
-              <p className="credential-summary">{cert.summary}</p>
-              <div className="tag-row">
-                {cert.tags.map((tag) => (
-                  <span key={tag} className="tag">
-                    {tag}
-                  </span>
-                ))}
-              </div>
-              <div className="credential-links">
-                {cert.verifyUrl && (
-                  <a
-                    href={cert.verifyUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-link"
-                  >
-                    Verify on freeCodeCamp
-                    <ArrowUpRightIcon />
-                  </a>
-                )}
-                {cert.pdfUrl && (
-                  <a
-                    href={cert.pdfUrl}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-link"
-                  >
-                    Open certificate PDF
-                    <ArrowUpRightIcon />
-                  </a>
-                )}
-              </div>
-            </article>
-          ))}
-        </div>
-
-        <h2 className="ach-section-label">Competitions, exhibitions &amp; awards</h2>
         <div className="comp-list">
           {competitions.map((comp) => (
             <article
@@ -590,9 +619,9 @@ export default function AchievementsPage({
                     </span>
                   )}
                   <div>
-                    <h3 className="display h-md">{comp.title}</h3>
+                    <h2 className="display h-md">{comp.title}</h2>
                     <p className="comp-org">
-                      {comp.organizer} — {comp.team}
+                      {comp.organizer} &middot; {comp.team}
                     </p>
                   </div>
                 </div>
@@ -614,7 +643,7 @@ export default function AchievementsPage({
                 ))}
               </div>
 
-              <div className="tag-row" style={{ marginBottom: comp.photos.length > 0 ? '16px' : '0' }}>
+              <div className="tag-row" style={{ marginBottom: '18px' }}>
                 {comp.tags.map((tag) => (
                   <span key={tag} className="tag">
                     {tag}
@@ -642,14 +671,9 @@ export default function AchievementsPage({
         >
           <div className="modal-dialog">
             <div className="modal-head">
-              <div>
-                <p className="modal-caption">
-                  {lightbox.photos[lightbox.index].caption}
-                </p>
-                <span className="mono-meta">
-                  Photo {lightbox.index + 1} of {lightbox.photos.length}
-                </span>
-              </div>
+              <p style={{ margin: 0, fontSize: '14px', color: 'var(--ink-secondary)' }}>
+                {lightbox.photos[lightbox.index].caption} ({lightbox.index + 1}/{lightbox.photos.length})
+              </p>
               <button
                 ref={closeBtnRef}
                 type="button"
@@ -661,7 +685,7 @@ export default function AchievementsPage({
               </button>
             </div>
 
-            <div className="modal-media-stage">
+            <div className="modal-media">
               <img
                 src={lightbox.photos[lightbox.index].src}
                 alt={lightbox.photos[lightbox.index].alt}
@@ -669,7 +693,7 @@ export default function AchievementsPage({
             </div>
 
             {lightbox.photos.length > 1 && (
-              <div className="modal-gallery-bar" style={{ marginBottom: 0 }}>
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: '12px' }}>
                 <button
                   type="button"
                   className="btn-secondary"

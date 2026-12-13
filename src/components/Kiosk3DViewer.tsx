@@ -195,7 +195,6 @@ export default function Kiosk3DViewer({
   const [selectedSensorId, setSelectedSensorId] = useState<string | null>(
     !compact && initialSensorId ? initialSensorId : null
   )
-  const [webglUnavailable, setWebglUnavailable] = useState(false)
 
   const sceneThemeRef = useRef<{
     scene: THREE.Scene | null
@@ -251,9 +250,9 @@ export default function Kiosk3DViewer({
   useEffect(() => {
     const { scene, floorMat, shadowMat } = sceneThemeRef.current
     const isDark = theme === 'dark'
-    if (scene) scene.background = new THREE.Color(isDark ? '#171A20' : '#EFEFED')
+    if (scene) scene.background = new THREE.Color(isDark ? '#1a2333' : '#dce4ee')
     if (floorMat) {
-      floorMat.color.set(isDark ? 0x12151a : 0xe3e3de)
+      floorMat.color.set(isDark ? 0x131b28 : 0xcdd8e5)
       floorMat.needsUpdate = true
     }
     if (shadowMat) {
@@ -271,18 +270,12 @@ export default function Kiosk3DViewer({
 
     const isDarkInit = document.documentElement.classList.contains('dark')
     const scene = new THREE.Scene()
-    scene.background = new THREE.Color(isDarkInit ? '#171A20' : '#EFEFED')
+    scene.background = new THREE.Color(isDarkInit ? '#1a2333' : '#dce4ee')
 
     const camera = new THREE.PerspectiveCamera(40, width / height, 0.1, 30)
     camera.position.set(...DEFAULT_CAM_POS)
 
-    let renderer: THREE.WebGLRenderer
-    try {
-      renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
-    } catch {
-      setWebglUnavailable(true)
-      return
-    }
+    const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' })
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2))
     renderer.setSize(width, height)
     renderer.shadowMap.enabled = true
@@ -326,7 +319,7 @@ export default function Kiosk3DViewer({
     scene.add(shadowPlane)
 
     const floorMat = new THREE.MeshStandardMaterial({
-      color: isDarkInit ? 0x12151a : 0xe3e3de,
+      color: isDarkInit ? 0x131b28 : 0xcdd8e5,
       roughness: 0.95,
       metalness: 0,
     })
@@ -674,17 +667,9 @@ export default function Kiosk3DViewer({
     return (
       <div className="kiosk-modal-workspace">
         <div className="kiosk-modal-stage-wrap">
-          <div ref={stageRef} className="kiosk-3d-stage is-modal">
-            {webglUnavailable && (
-              <img
-                src="/assets/capstone/kiosk-parameters.jpg"
-                alt="Smart Barangay Health Monitoring Kiosk parameters diagram"
-                style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '16px', background: '#FFFFFF' }}
-              />
-            )}
-          </div>
+          <div ref={stageRef} className="kiosk-3d-stage is-modal" />
           <div className="kiosk-stage-hud">
-            <span className="kiosk-stage-hud-hint">Drag to orbit, scroll to zoom</span>
+            <span className="kiosk-stage-hud-hint">Drag to orbit · Scroll to zoom</span>
             <button type="button" className="kiosk-3d-ctrl" onClick={resetView}>
               Reset View
             </button>
@@ -754,7 +739,7 @@ export default function Kiosk3DViewer({
         <div className="kiosk-3d-badge-row">
           <span className="kiosk-3d-pill">3D Model</span>
           <span className="kiosk-3d-drag-hint">
-            {compact ? 'Drag to rotate, click a sensor' : 'Drag to orbit, scroll to zoom'}
+            {compact ? 'Drag to rotate · Click sensor to inspect' : 'Drag to orbit, scroll to zoom'}
           </span>
         </div>
 
@@ -784,15 +769,7 @@ export default function Kiosk3DViewer({
       </div>
 
       <div className={`kiosk-3d-main${compact ? ' is-solo' : ''}`}>
-        <div ref={stageRef} className="kiosk-3d-stage">
-          {webglUnavailable && (
-            <img
-              src="/assets/capstone/kiosk-parameters.jpg"
-              alt="Smart Barangay Health Monitoring Kiosk parameters diagram"
-              style={{ width: '100%', height: '100%', objectFit: 'contain', padding: '16px', background: '#FFFFFF' }}
-            />
-          )}
-        </div>
+        <div ref={stageRef} className="kiosk-3d-stage" />
 
         {!compact && (
           <div className="kiosk-sensor-sidebar" role="tablist" aria-label="Focus kiosk parameters and sensors">

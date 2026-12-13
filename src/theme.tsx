@@ -1,6 +1,6 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react'
+import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react'
 
-type Theme = 'light' | 'dark'
+type Theme = 'dark' | 'light'
 
 interface ThemeContextValue {
   theme: Theme
@@ -10,27 +10,30 @@ interface ThemeContextValue {
 const STORAGE_KEY = 'km-portfolio-theme'
 
 const ThemeContext = createContext<ThemeContextValue>({
-  theme: 'light',
+  theme: 'dark',
   toggleTheme: () => {},
 })
 
 function readStoredTheme(): Theme {
   try {
-    return localStorage.getItem(STORAGE_KEY) === 'dark' ? 'dark' : 'light'
+    return localStorage.getItem(STORAGE_KEY) === 'light' ? 'light' : 'dark'
   } catch {
-    return 'light'
+    return 'dark'
   }
 }
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [theme, setTheme] = useState<Theme>(readStoredTheme)
+  const [glitching, setGlitching] = useState(false)
+  const swapTimerRef = useRef<number | null>(null)
+  const endTimerRef = useRef<number | null>(null)
 
   useEffect(() => {
     const isDark = theme === 'dark'
     document.documentElement.classList.toggle('dark', isDark)
     const meta = document.querySelector('meta[name="theme-color"]')
     if (meta) {
-      meta.setAttribute('content', isDark ? '#0F1114' : '#F7F7F5')
+      meta.setAttribute('content', isDark ? '#070b12' : '#f6f8fb')
     }
     try {
       localStorage.setItem(STORAGE_KEY, theme)
@@ -39,13 +42,55 @@ export function ThemeProvider({ children }: { children: ReactNode }) {
     }
   }, [theme])
 
+  useEffect(() => {
+    document.documentElement.classList.toggle('theme-glitching', glitching)
+    return () => {
+      document.documentElement.classList.remove('theme-glitching')
+    }
+  }, [glitching])
+
+  useEffect(() => {
+    return () => {
+      if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current)
+      if (endTimerRef.current) window.clearTimeout(endTimerRef.current)
+    }
+  }, [])
+
   const toggleTheme = useCallback(() => {
-    setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+    const prefersReduced =
+      typeof window !== 'undefined' &&
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+
+    if (prefersReduced) {
+      setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+      return
+    }
+
+    if (swapTimerRef.current) window.clearTimeout(swapTimerRef.current)
+    if (endTimerRef.current) window.clearTimeout(endTimerRef.current)
+
+    setGlitching(true)
+
+    swapTimerRef.current = window.setTimeout(() => {
+      setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'))
+    }, 110)
+
+    endTimerRef.current = window.setTimeout(() => {
+      setGlitching(false)
+    }, 360)
   }, [])
 
   return (
     <ThemeContext.Provider value={{ theme, toggleTheme }}>
       {children}
+      {glitching && (
+        <div className="theme-glitch-overlay" aria-hidden="true">
+          <div className="theme-glitch-scanlines" />
+          <div className="theme-glitch-slice slice-1" />
+          <div className="theme-glitch-slice slice-2" />
+          <div className="theme-glitch-slice slice-3" />
+        </div>
+      )}
     </ThemeContext.Provider>
   )
 }

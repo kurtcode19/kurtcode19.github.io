@@ -1,9 +1,34 @@
+import type Lenis from 'lenis'
+
+let instance: Lenis | null = null
+
+export function setLenis(l: Lenis | null) {
+  instance = l
+}
+
 export function scrollToSection(el: HTMLElement | null) {
   if (!el) return
-  const prefersReduced =
-    typeof window !== 'undefined' &&
-    window.matchMedia('(prefers-reduced-motion: reduce)').matches
-  el.scrollIntoView({ behavior: prefersReduced ? 'auto' : 'smooth', block: 'start' })
+  if (instance) {
+    instance.scrollTo(el, {
+      offset: -76,
+      duration: 1.05,
+      easing: (t: number) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+    })
+  } else {
+    el.scrollIntoView({ behavior: 'smooth', block: 'start' })
+  }
+}
+
+export function triggerSectionArrival(id: string) {
+  const el = document.getElementById(id)
+  if (!el) return
+  el.classList.remove('is-nav-arriving')
+  // Force reflow so re-clicking the same section replays cleanly
+  void el.offsetWidth
+  el.classList.add('is-nav-arriving')
+  window.setTimeout(() => {
+    el.classList.remove('is-nav-arriving')
+  }, 820)
 }
 
 type ActiveListener = (index: number) => void
@@ -15,15 +40,19 @@ let listening = false
 const listeners = new Set<ActiveListener>()
 
 function measureActive(): number {
-  const offset = Math.min(window.innerHeight * 0.34, 280)
-  let current = 0
+  const vh = window.innerHeight
+  let closest = 0
+  let minDist = Infinity
   for (let i = 0; i < sections.length; i++) {
     const rect = sections[i].getBoundingClientRect()
-    if (rect.top <= offset) {
-      current = i
+    const center = rect.top + rect.height / 2
+    const dist = Math.abs(center - vh / 2)
+    if (dist < minDist) {
+      minDist = dist
+      closest = i
     }
   }
-  return current
+  return closest
 }
 
 function flush() {
